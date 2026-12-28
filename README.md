@@ -1,8 +1,8 @@
 # Insurance search analytics
 
-How many different pages could a search return when it ranks individual sections? Our hackathon team built an insurance search prototype using Sentence Transformers and FAISS. I revisited the source data to examine how often sections share a page and where content is missing.
+This analysis checks 2,652 sections from 341 insurance pages for missing content and repeated URLs. It helps identify where a search could return several results that all lead to the same page.
 
-[Explore the dashboard](https://yousufadnan52.github.io/Deep-Learning-based-Recommendation-Engine/) · [Read the SQL](analysis/pages.sql) · [Original model notebook](hackathon/Model.ipynb)
+[Explore the dashboard](https://yousufadnan52.github.io/Deep-Learning-based-Recommendation-Engine/) · [Read the SQL](analysis/pages.sql) · [Original model notebook](archive/Model.ipynb)
 
 ## Findings
 
@@ -28,8 +28,8 @@ python3 analysis/report.py
 python3 analysis/build.py
 ```
 
-Open [docs/index.html](docs/index.html) locally in a browser. Both scripts use the Python standard library. The first loads the [source CSV](hackathon/preprocess_dataset.csv) into SQLite, trims whitespace and groups sections by exact URL. The second embeds the results in a standalone HTML file. GitHub Pages serves the docs directory.
+Open [docs/index.html](docs/index.html) locally in a browser. Both scripts use the Python standard library. The first loads the [source CSV](archive/preprocess_dataset.csv) into SQLite, trims whitespace and groups sections by exact URL. The second embeds the results in a standalone HTML file. GitHub Pages serves the docs directory.
 
 ## Project history
 
-The [hackathon folder](hackathon/) preserves the team's notebooks, screenshots, indexes and partial application files. The archived prototype is incomplete and may reference original local paths. The SQL review and dashboard are a later individual extension.
+Our team built the original search engine with Sentence Transformers and FAISS. I added the SQL analysis and interactive dashboard. The [archive](archive/) contains the original notebooks and partial application files. Some paths depend on the original environment.

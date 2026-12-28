@@ -11,7 +11,7 @@ def report():
     db = sqlite3.connect(':memory:')
     db.row_factory = sqlite3.Row
     db.execute("CREATE TABLE sections(url TEXT, heading TEXT, body TEXT)")
-    with (ROOT / 'hackathon' / 'preprocess_dataset.csv').open(encoding='utf-8-sig', newline='') as source:
+    with (ROOT / 'archive' / 'preprocess_dataset.csv').open(encoding='utf-8-sig', newline='') as source:
         db.executemany("INSERT INTO sections VALUES (?, ?, ?)", (
             tuple(row[key].strip() for key in ('url', 'heading', 'text'))
             for row in csv.DictReader(source)
