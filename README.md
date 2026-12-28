@@ -1,62 +1,35 @@
-# Search based Recommendation Engine
-An advanced search query based Recommendation System built using BERT based sentence_transformer model to recommendations for user input query.
-We implemented semantic search, question answering, summarization and document ranking and correcting spelling error in the search query.
+# Insurance search analytics
 
-----
+How many different pages could a search return when it ranks individual sections? Our hackathon team built an insurance search prototype using Sentence Transformers and FAISS. I revisited the source data to examine how often sections share a page and where content is missing.
 
-## Objectives
-1. Recommend keywords that are more relevant to user’s search query by **improving accuracy relevence and optimising** the time taken.
-2. Improving the **transactional impact by comparative visualization** of the dataset scraped and the keywords/analytics provided. Then combining the relevant keys for a better output.
-3. Inserting extra features like **input auto-correction, similar searches** etc.
+[Explore the dashboard](https://yousufadnan52.github.io/Deep-Learning-based-Recommendation-Engine/) · [Read the SQL](analysis/pages.sql) · [Original model notebook](hackathon/Model.ipynb)
 
+## Findings
 
-## Website sample 
-<img src="https://github.com/HackRx3/PS10_Node_Bytes/blob/master/ui%20sample%202.png"/>
+Of 341 source URLs, **335 contain multiple sections**. A search could return several passages from one page. To test whether grouping results helps, compare the number of distinct URLs in the first five results before and after keeping only the best passage per page. Check relevance separately with human judgments.
 
-----
+| Source data check | Count |
+| --- | ---: |
+| Sections | 2,652 |
+| Blank headings | 8 |
+| Blank bodies | 7 |
+| Both blank | 5 |
+| Sections missing either field | 10 |
+| Pages affected | 8 |
 
-## Tech 
+The dashboard filters historical headings and URLs by keyword. Try “travel insurance” or select “Missing content” to inspect affected pages. The original semantic model runs separately from this static page.
 
-**Stack:** Python, Pandas, Numpy, Faiss, Seaborn, django, HTML, CSS
+## Reproduce the analysis
 
-**Model:** Implementing Bert (Bidirectional Encoder Representations from Transformers) using Sentence Transformers
+From the repository root with Python 3.9 or newer, run
 
-## Flowchart
+```sh
+python3 analysis/report.py
+python3 analysis/build.py
+```
 
+Open [docs/index.html](docs/index.html) locally in a browser. Both scripts use the Python standard library. The first loads the [source CSV](hackathon/preprocess_dataset.csv) into SQLite, trims whitespace and groups sections by exact URL. The second embeds the results in a standalone HTML file. GitHub Pages serves the docs directory.
 
-<img src="https://github.com/HackRx3/PS10_Node_Bytes/blob/master/Flowchart%20(3).jpg"/>
+## Project history
 
-----
-
-## Approach
-
-
-
-1. Crawling the given site and scraping the data through Scrapy.
-
-       Scraped Data : (2652,4) 
-       
-
-<img src="https://github.com/HackRx3/PS10_Node_Bytes/blob/master/datahead.jpg" />
-<img src="https://github.com/HackRx3/PS10_Node_Bytes/blob/master/plot.jpeg" />
-
-2. Pre-processing the scraped data along with keywords provided and then calculating frequency weightage i.e. finding most searched.
-
-<img src="https://github.com/HackRx3/PS10_Node_Bytes/blob/master/scrapped%20data%20keywords.png" />
-<img src="https://github.com/HackRx3/PS10_Node_Bytes/blob/master/search%20trends%20keywords.png" />
-
-4. **Implementing SBert model leading to :**
-
-
-
-
-     a) Semantic Search (eg. insurance -> vehicle).
-
-     b) Paraphrase Mining (i.e. Text with identical/similar meaning).
-
-     c) Writing Search function -> Analyzing Query Vector ->Fetch into top k_ids.
-
-<img src="https://github.com/HackRx3/PS10_Node_Bytes/blob/master/Prototype.jpeg"/>
-
-
-
+The [hackathon folder](hackathon/) preserves the team's notebooks, screenshots, indexes and partial application files. The archived prototype is incomplete and may reference original local paths. The SQL review and dashboard are a later individual extension.
