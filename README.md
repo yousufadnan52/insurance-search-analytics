@@ -2,7 +2,7 @@
 
 This analysis checks 2,652 sections from 341 insurance pages for missing content and repeated URLs. It helps identify where a search could return several results that all lead to the same page.
 
-[Explore the dashboard](https://yousufadnan52.github.io/Deep-Learning-based-Recommendation-Engine/) · [Read the SQL](analysis/pages.sql) · [Original model notebook](archive/Model.ipynb)
+[Explore the dashboard](https://yousufadnan52.github.io/insurance-search-analytics/) · [Read the SQL](analysis/pages.sql) · [Original model notebook](archive/Model.ipynb)
 
 ## Findings
 
